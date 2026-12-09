@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Academic & Engineering Portfolio — Microelectronics, AI Hardware Accelerators, Mixed-Signal IC & Signal Processing." />
+  <title>M. Luo · Academic &amp; Engineering Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
+  <script>
+    // Apply saved theme before first paint to avoid flash
+    (function () {
+      try {
+        var saved = localStorage.getItem("site-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.setAttribute("data-theme", saved || (prefersDark ? "dark" : "light"));
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Home">
+        <svg class="brand-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="6" y="6" width="20" height="20" rx="4" stroke="currentColor" stroke-width="1.8" />
+          <rect x="11" y="11" width="10" height="10" rx="2" fill="var(--accent)" fill-opacity="0.18" stroke="var(--accent)" stroke-width="1.5" />
+          <path d="M11 2V6M16 2V6M21 2V6M11 26V30M16 26V30M21 26V30M2 11H6M2 16H6M2 21H6M26 11H30M26 16H30M26 21H30" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+        </svg>
+        <span class="brand-text">
+          <span class="brand-name" id="brand-name">M. Luo</span>
+          <span class="brand-handle" id="brand-handle">@Larmingral</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Primary">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#background" data-nav="background">Academic</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="lang-toggle" id="lang-toggle" aria-label="Switch language">
+          <span data-lang-opt="en" class="active">EN</span>
+          <span class="divider">/</span>
+          <span data-lang-opt="zh">中文</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle color theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <div class="container mobile-drawer-inner">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#background" data-nav="background">Academic</a>
+        <a href="#skills" data-nav="skills">Skills</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero / About -->
+    <section class="hero section" id="about">
+      <div class="container">
+        <div class="hero-top">
+          <div class="hero-badge" id="hero-badge"></div>
+          <h1 class="hero-title" id="hero-title"></h1>
+          <p class="hero-subtitle" id="hero-subtitle"></p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects" id="hero-cta-primary"></a>
+            <div class="hero-links" id="hero-links"></div>
+          </div>
+
+          <p class="privacy-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            </svg>
+            <span id="hero-privacy-note"></span>
+          </p>
+        </div>
+
+        <div class="pillars-wrap" id="research-pillars">
+          <div class="pillars-label" id="pillars-title"></div>
+          <div class="pillars-grid" id="pillars-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Research & Engineering Projects -->
+    <section class="section section-border" id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" id="projects-eyebrow"></span>
+            <h2 class="section-title" id="projects-title"></h2>
+            <p class="section-subtitle" id="projects-subtitle"></p>
+          </div>
+          <div class="filter-bar" id="filter-bar" role="tablist" aria-label="Project categories"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Academic Background & Honors -->
+    <section class="section section-border" id="background">
+      <div class="container">
+        <div class="section-head compact">
+          <div>
+            <span class="eyebrow" id="bg-eyebrow"></span>
+            <h2 class="section-title" id="bg-title"></h2>
+          </div>
+        </div>
+
+        <div class="background-grid">
+          <div class="bg-col">
+            <h3 class="col-title" id="edu-col-title"></h3>
+            <div id="education-list"></div>
+          </div>
+          <div class="bg-col">
+            <h3 class="col-title" id="honors-col-title"></h3>
+            <div class="honors-list" id="honors-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Technical Stack -->
+    <section class="section section-border" id="skills">
+      <div class="container">
+        <div class="section-head compact">
+          <div>
+            <span class="eyebrow" id="skills-eyebrow"></span>
+            <h2 class="section-title" id="skills-title"></h2>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-meta">
+        <p class="footer-copy">© 2026 <span id="footer-owner">M. Luo (Larmingral)</span> · <span id="footer-text"></span></p>
+        <p class="footer-privacy" id="footer-privacy"></p>
+      </div>
+      <a class="back-to-top" href="#top" id="back-to-top"></a>
+    </div>
+  </footer>
+
+  <!-- Project Detail Modal -->
+  <div class="modal-backdrop" id="project-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div class="modal-meta-row">
+          <span class="modal-domain" id="modal-domain"></span>
+          <span class="modal-period" id="modal-period"></span>
+        </div>
+        <button type="button" class="icon-btn modal-close" id="modal-close" aria-label="Close">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <h3 class="modal-title" id="modal-title"></h3>
+      <p class="modal-role-line"><span id="modal-role-label"></span>: <strong id="modal-role"></strong></p>
+      <p class="modal-summary" id="modal-summary"></p>
+
+      <div class="modal-metrics" id="modal-metrics"></div>
+
+      <div class="modal-section">
+        <h4 id="modal-highlights-label"></h4>
+        <ul class="detail-list" id="modal-bullets"></ul>
+      </div>
+
+      <div class="modal-section">
+        <h4 id="modal-arch-label"></h4>
+        <div class="specs-table" id="modal-specs"></div>
+      </div>
+
+      <div class="modal-tags" id="modal-tags"></div>
+    </div>
+  </div>
+
+  <script defer src="assets/js/site-data.js"></script>
+  <script defer src="assets/js/app.js"></script>
+</body>
+</html>
