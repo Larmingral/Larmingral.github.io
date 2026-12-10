@@ -1,14 +1,14 @@
-# Personal Academic & Engineering Website
+# Mingrui Luo — Personal Academic & Engineering Website
 
-A lightweight, zero-build, privacy-first static website designed for GitHub Pages (`<username>.github.io`).
+A lightweight, zero-build, bilingual static academic homepage hosted on GitHub Pages (`https://larmingral.github.io`).
 
 ## Features
 
-- **Privacy-First (Desensitized)**: No personal photos, full legal name, student ID, phone number, campus/street address, or exact GPA/rank.
-- **Bilingual (EN / 中文)**: One-click language switching persisted in `localStorage`.
-- **Swiss Editorial Minimalist UI**: Light (warm paper) and Dark (obsidian slate) themes, responsive layout, and print-friendly academic styling.
-- **Interactive Project Showcase**: Category filtering (`IC & Architecture`, `FPGA & Embedded`, `RF & Signal Processing`, `AI for EDA`) and a technical architecture modal for each project.
-- **Zero Build Dependencies**: Pure HTML/CSS/JS — works directly on GitHub Pages or by opening `index.html` locally.
+- **Academic Standard Edition**: Presents academic identity (Mingrui Luo, Tongji University dual-degree in Microelectronics & Applied Physics), research directions, project timelines synced with the authoritative CV, and manuscripts in preparation — while omitting personal photos, phone numbers, street addresses, and exact GPA/rank.
+- **Anti-Scraper Contact Handling**: Email address is assembled dynamically from split segments in JS with one-click copy (`toast` feedback) plus a direct `mailto:` shortcut, keeping raw email strings out of static HTML.
+- **Interactive Project Showcase & Architecture Diagrams**: Lead-card + 2-column grid layout with category filtering (`IC & Architecture`, `FPGA & Vision`, `Signal & Modeling`, `AI for EDA`) and a detail modal featuring theme-aware **inline SVG system architecture schematics** and verification specs.
+- **Bilingual (EN / 中文) & Dual Theme**: Instant language switching and Light/Dark themes persisted in `localStorage`, plus scroll-spy navigation and print-friendly CSS.
+- **Zero Build Dependencies**: Pure HTML/CSS/JS — works directly on GitHub Pages or locally.
 
 ## Directory Structure
 
@@ -23,30 +23,16 @@ personal_website/
     ├── css/
     │   └── styles.css
     └── js/
-        ├── site-data.js   # Edit all text, projects, links, and honors here
-        └── app.js         # Rendering, filtering, bilingual, theme & modal logic
+        ├── site-data.js   # Single source of truth: text, projects, publications, links
+        └── app.js         # Rendering, SVG diagrams, scroll-spy, email copy, modal logic
 ```
 
-## How to Maintain Content
+## Deploying to `larmingral.github.io`
 
-All content (bilingual copy, project entries, specs, honors, skills, and links) lives in [`assets/js/site-data.js`](assets/js/site-data.js):
+```bash
+git add .
+git commit -m "feat: upgrade academic portfolio with SVG diagrams, publications, and CV timeline sync"
+git push
+```
 
-1. **Public Links**: Update `SITE_DATA.config.links.github`, `email` (use a public alias email, never a student-ID email), or `scholar`.
-2. **Add/Edit a Project**: Append or modify an entry inside `SITE_DATA.projects`.
-3. **Privacy Hygiene Checklist** before committing:
-   - Do not add personal photos or ID documents.
-   - Do not expose student IDs, phone numbers, dorm/campus addresses, or private institutional emails.
-
-## Deploying to `xxxx.github.io`
-
-1. Create a GitHub repository named `<your-username>.github.io` (or any repo name if deploying as a project site).
-2. Initialize git and push:
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: initial desensitized academic website"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<your-username>.github.io.git
-   git push -u origin main
-   ```
-3. In GitHub repository **Settings → Pages**, choose **Deploy from a branch** → `main` / `(root)`.
+In GitHub repository **Settings → Pages**, verify **Deploy from a branch** → `main` / `(root)`.
